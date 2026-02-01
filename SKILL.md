@@ -1,25 +1,36 @@
 ---
 name: 2captcha
 description: Solve CAPTCHAs using 2Captcha service via CLI. Use for bypassing captchas during web automation, account creation, or form submission.
+homepage: https://github.com/adinvadim/2captcha-cli
 ---
 
 # 2Captcha Skill
 
 Solve CAPTCHAs programmatically using the 2Captcha human-powered service.
 
-## Setup
-
-API key is stored at: `~/.openclaw/workspace/.secrets/2captcha-api-key`
+## Installation
 
 ```bash
-export TWOCAPTCHA_API_KEY=$(cat ~/.openclaw/workspace/.secrets/2captcha-api-key)
+# One-line install
+curl -fsSL https://raw.githubusercontent.com/adinvadim/2captcha-cli/main/solve-captcha \
+  -o /usr/local/bin/solve-captcha && chmod +x /usr/local/bin/solve-captcha
+
+# Verify
+solve-captcha --version
 ```
 
-## CLI Location
+## Configuration
 
+```bash
+# Save your 2Captcha API key
+mkdir -p ~/.config/2captcha
+echo "YOUR_API_KEY" > ~/.config/2captcha/api-key
+
+# Or use environment variable
+export TWOCAPTCHA_API_KEY="your-key"
 ```
-/Users/mini/.openclaw/workspace/projects/2captcha-cli/solve-captcha
-```
+
+Get your API key at https://2captcha.com/enterpage
 
 ## Quick Reference
 
