@@ -1,0 +1,94 @@
+name: Publish to ClawHub
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Publish mode.
+        required: true
+        type: choice
+        default: dry-run
+        options:
+          - dry-run
+          - publish
+      bump:
+        description: Version bump for changed skill.
+        required: true
+        type: choice
+        default: major
+        options:
+          - patch
+          - minor
+          - major
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Prepare stable skill slug
+        run: |
+          set -euo pipefail
+          publish_dir="$RUNNER_TEMP/2Captcha"
+          mkdir -p "$publish_dir"
+          rsync -a --delete \
+            --exclude '.git' \
+            --exclude '.github' \
+            --exclude '.clawhub' \
+            --exclude '.clawdhub' \
+            "$GITHUB_WORKSPACE"/ "$publish_dir"/
+          publish_dir="$(python3 -c 'import pathlib, sys; print(pathlib.Path(sys.argv[1]).resolve())' "$publish_dir")"
+          echo "PUBLISH_DIR=$publish_dir" >> "$GITHUB_ENV"
+
+      - name: Write ClawHub token
+        if: inputs.mode == 'publish'
+        env:
+          CLAWHUB_TOKEN: ${{ secrets.CLAWHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${CLAWHUB_TOKEN:-}" ]; then
+            echo "::error::CLAWHUB_TOKEN repository secret is required for publish mode."
+            exit 1
+          fi
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          path = Path(os.environ["RUNNER_TEMP"]) / "clawhub-config.json"
+          path.write_text(
+              json.dumps({"registry": "https://clawhub.ai", "token": os.environ["CLAWHUB_TOKEN"]}) + "\n",
+              encoding="utf-8",
+          )
+          with Path(os.environ["GITHUB_ENV"]).open("a", encoding="utf-8") as fh:
+              fh.write(f"CLAWHUB_CONFIG_PATH={path}\n")
+          PY
+
+      - name: Sync skill
+        env:
+          MODE: ${{ inputs.mode }}
+          BUMP: ${{ inputs.bump }}
+        run: |
+          set -euo pipefail
+          args=(
+            --workdir "$PUBLISH_DIR"
+            --dir .
+            sync
+            --all
+            --no-clawdbot-roots
+            --owner adinvadim
+            --bump "$BUMP"
+            --tags latest,automation,captcha,cli
+            --source-repo "$GITHUB_REPOSITORY"
+            --source-commit "$GITHUB_SHA"
+            --source-ref "$GITHUB_REF"
+          )
+          if [ "$MODE" = "dry-run" ]; then
+            args+=(--dry-run)
+          fi
+          npx --yes clawhub@0.19.1 "${args[@]}"

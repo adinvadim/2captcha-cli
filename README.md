@@ -1,6 +1,17 @@
 # solve-captcha
 
+[![skills.sh](https://skills.sh/b/adinvadim/2captcha-cli)](https://skills.sh/adinvadim/2captcha-cli)
+[ClawHub](https://clawhub.ai/adinvadim/2captcha)
+
 Solve CAPTCHAs from the command line using [2Captcha](https://2captcha.com) human-powered service.
+
+Canonical source: https://github.com/adinvadim/2captcha-cli
+
+## Published locations
+
+- GitHub source and feedback: https://github.com/adinvadim/2captcha-cli
+- skills.sh install source: https://skills.sh/adinvadim/2captcha-cli
+- ClawHub/OpenClaw skill: https://clawhub.ai/adinvadim/2captcha
 
 ## Features
 
@@ -12,10 +23,27 @@ Solve CAPTCHAs from the command line using [2Captcha](https://2captcha.com) huma
 
 ## Installation
 
+### Agent skill
+
 ```bash
-# Quick install (one line)
+# skills.sh: Codex, Claude Code, Cursor, and other supported agents
+npx skills add adinvadim/2captcha-cli
+npx skills add adinvadim/2captcha-cli --global
+npx skills add adinvadim/2captcha-cli --agent codex
+npx skills use adinvadim/2captcha-cli@2captcha
+
+# OpenClaw / ClawHub
+openclaw skills install 2captcha
+clawhub install 2captcha
+```
+
+### CLI
+
+```bash
+# User-local install
+mkdir -p ~/.local/bin
 curl -fsSL https://raw.githubusercontent.com/adinvadim/2captcha-cli/main/solve-captcha \
-  -o /usr/local/bin/solve-captcha && chmod +x /usr/local/bin/solve-captcha
+  -o ~/.local/bin/solve-captcha && chmod +x ~/.local/bin/solve-captcha
 
 # Or with Homebrew (coming soon)
 # brew install adinvadim/tap/solve-captcha
@@ -26,6 +54,8 @@ cd 2captcha-cli
 chmod +x solve-captcha
 sudo ln -s $(pwd)/solve-captcha /usr/local/bin/
 ```
+
+Old `adamvinsky/2captcha-cli` links are obsolete. Use `adinvadim/2captcha-cli`.
 
 ## Configuration
 
@@ -158,6 +188,10 @@ Respects standard conventions:
 - `NO_COLOR` — Disable colors
 - `TERM=dumb` — Disable colors
 - Non-TTY stderr — Disable progress/colors
+
+## Feedback
+
+Open bugs and feature requests in [GitHub Issues](https://github.com/adinvadim/2captcha-cli/issues).
 
 ## License
 

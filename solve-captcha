@@ -29,7 +29,7 @@ EXAMPLES:
 CONFIG:
     API key lookup: --api-key flag > TWOCAPTCHA_API_KEY env > ~/.config/2captcha/api-key
 
-For full docs: https://github.com/adamvinsky/2captcha-cli
+For full docs: https://github.com/adinvadim/2captcha-cli
 """
 
 import argparse
@@ -484,7 +484,7 @@ CONFIG:
     2. TWOCAPTCHA_API_KEY environment variable
     3. ~/.config/2captcha/api-key file
 
-Full docs: https://github.com/adamvinsky/2captcha-cli
+Full docs: https://github.com/adinvadim/2captcha-cli
         """
     )
     

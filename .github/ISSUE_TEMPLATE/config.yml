@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: ClawHub skill page
+    url: https://clawhub.ai/adinvadim/2captcha
+    about: Install and inspect the published OpenClaw skill.
+  - name: 2Captcha account help
+    url: https://2captcha.com/support
+    about: Billing, API keys, and solver account questions.

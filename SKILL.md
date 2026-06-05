@@ -1,19 +1,41 @@
 ---
 name: 2captcha
-description: Solve CAPTCHAs using 2Captcha service via CLI. Use for bypassing captchas during web automation, account creation, or form submission.
-homepage: https://github.com/adinvadim/2captcha-cli
+description: Solve CAPTCHAs with 2Captcha from the command line during browser automation.
+version: 2.0.0
+metadata:
+  openclaw:
+    requires:
+      bins:
+        - python3
+      config:
+        - ~/.config/2captcha/api-key
+    primaryEnv: TWOCAPTCHA_API_KEY
+    envVars:
+      - name: TWOCAPTCHA_API_KEY
+        required: false
+        description: Optional 2Captcha API key; config file works too.
+    homepage: https://github.com/adinvadim/2captcha-cli
 ---
 
 # 2Captcha Skill
 
 Solve CAPTCHAs programmatically using the 2Captcha human-powered service.
 
+Source and feedback: https://github.com/adinvadim/2captcha-cli
+
 ## Installation
 
 ```bash
-# One-line install
+# Install this agent skill with skills.sh
+npx skills add adinvadim/2captcha-cli
+
+# Or install with ClawHub/OpenClaw
+openclaw skills install 2captcha
+
+# Install the CLI into user PATH
+mkdir -p ~/.local/bin
 curl -fsSL https://raw.githubusercontent.com/adinvadim/2captcha-cli/main/solve-captcha \
-  -o /usr/local/bin/solve-captcha && chmod +x /usr/local/bin/solve-captcha
+  -o ~/.local/bin/solve-captcha && chmod +x ~/.local/bin/solve-captcha
 
 # Verify
 solve-captcha --version
@@ -36,59 +58,59 @@ Get your API key at https://2captcha.com/enterpage
 
 ### Check Balance First
 ```bash
-./solve-captcha balance
+solve-captcha balance
 ```
 
 ### Image CAPTCHA
 ```bash
 # From file
-./solve-captcha image /path/to/captcha.png
+solve-captcha image /path/to/captcha.png
 
 # From URL  
-./solve-captcha image "https://site.com/captcha.jpg"
+solve-captcha image "https://site.com/captcha.jpg"
 
 # With options
-./solve-captcha image captcha.png --numeric 1 --math
-./solve-captcha image captcha.png --comment "Enter red letters only"
+solve-captcha image captcha.png --numeric 1 --math
+solve-captcha image captcha.png --comment "Enter red letters only"
 ```
 
 ### reCAPTCHA v2
 ```bash
-./solve-captcha recaptcha2 --sitekey "6Le-wvk..." --url "https://example.com"
+solve-captcha recaptcha2 --sitekey "6Le-wvk..." --url "https://example.com"
 ```
 
 ### reCAPTCHA v3
 ```bash
-./solve-captcha recaptcha3 --sitekey "KEY" --url "URL" --action "submit" --min-score 0.7
+solve-captcha recaptcha3 --sitekey "KEY" --url "URL" --action "submit" --min-score 0.7
 ```
 
 ### hCaptcha
 ```bash
-./solve-captcha hcaptcha --sitekey "KEY" --url "URL"
+solve-captcha hcaptcha --sitekey "KEY" --url "URL"
 ```
 
 ### Cloudflare Turnstile
 ```bash
-./solve-captcha turnstile --sitekey "0x4AAA..." --url "URL"
+solve-captcha turnstile --sitekey "0x4AAA..." --url "URL"
 ```
 
 ### FunCaptcha (Arkose)
 ```bash
-./solve-captcha funcaptcha --public-key "KEY" --url "URL"
+solve-captcha funcaptcha --public-key "KEY" --url "URL"
 ```
 
 ### GeeTest
 ```bash
 # v3
-./solve-captcha geetest --gt "GT" --challenge "CHALLENGE" --url "URL"
+solve-captcha geetest --gt "GT" --challenge "CHALLENGE" --url "URL"
 
 # v4
-./solve-captcha geetest4 --captcha-id "ID" --url "URL"
+solve-captcha geetest4 --captcha-id "ID" --url "URL"
 ```
 
 ### Text Question
 ```bash
-./solve-captcha text "What color is the sky?" --lang en
+solve-captcha text "What color is the sky?" --lang en
 ```
 
 ## Finding CAPTCHA Parameters

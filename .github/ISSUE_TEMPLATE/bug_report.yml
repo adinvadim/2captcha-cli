@@ -1,0 +1,31 @@
+name: Bug report
+description: Report a solve-captcha or 2captcha skill problem.
+title: "bug: "
+labels:
+  - bug
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What failed? Include the command shape, but do not paste API keys.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: OS, Python version, solve-captcha version, captcha type, and redacted output.
+      placeholder: |
+        OS:
+        Python:
+        solve-captcha --version:
+        command:
+    validations:
+      required: false
