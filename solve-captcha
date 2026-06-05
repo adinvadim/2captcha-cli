@@ -27,7 +27,11 @@ EXAMPLES:
     solve-captcha balance --json
     
 CONFIG:
-    API key lookup: --api-key flag > TWOCAPTCHA_API_KEY env > ~/.config/2captcha/api-key
+    API key lookup: --api-key flag > TWOCAPTCHA_API_KEY env > ~/.config/2captcha/api-key > ~/.2captcha-api-key
+
+PRIVACY:
+    CAPTCHA content, page URLs, sitekeys, and challenge metadata are sent to 2Captcha.
+    Use only for authorized automation and avoid sensitive/internal pages unless approved.
 
 For full docs: https://github.com/adinvadim/2captcha-cli
 """
@@ -42,7 +46,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.error import URLError, HTTPError
 
-__version__ = "2.0.0"
+__version__ = "2.0.1"
 
 API_BASE = "https://api.2captcha.com"
 DEFAULT_TIMEOUT = 180
@@ -136,7 +140,6 @@ def get_api_key():
     config_paths = [
         Path.home() / ".config" / "2captcha" / "api-key",
         Path.home() / ".2captcha-api-key",
-        Path.home() / ".openclaw" / "workspace" / ".secrets" / "2captcha-api-key",
     ]
     
     for path in config_paths:
@@ -483,6 +486,11 @@ CONFIG:
     1. --api-key flag
     2. TWOCAPTCHA_API_KEY environment variable
     3. ~/.config/2captcha/api-key file
+    4. ~/.2captcha-api-key file
+
+PRIVACY:
+  CAPTCHA content, page URLs, sitekeys, and challenge metadata are sent to 2Captcha.
+  Use only for authorized automation and avoid sensitive/internal pages unless approved.
 
 Full docs: https://github.com/adinvadim/2captcha-cli
         """

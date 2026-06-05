@@ -7,6 +7,10 @@ Solve CAPTCHAs from the command line using [2Captcha](https://2captcha.com) huma
 
 Canonical source: https://github.com/adinvadim/2captcha-cli
 
+## Privacy and authorized use
+
+This tool sends CAPTCHA images, page URLs, sitekeys, challenge IDs, and task metadata to 2Captcha for processing by the 2Captcha service and its human solvers. Use it only for authorized automation, and do not submit sensitive, regulated, internal, or third-party user data unless you have approval.
+
 ## Published locations
 
 - GitHub source and feedback: https://github.com/adinvadim/2captcha-cli
@@ -40,10 +44,12 @@ clawhub install 2captcha
 ### CLI
 
 ```bash
-# User-local install
+# Review source, then install locally
+git clone https://github.com/adinvadim/2captcha-cli.git
+cd 2captcha-cli
+python3 solve-captcha --version
 mkdir -p ~/.local/bin
-curl -fsSL https://raw.githubusercontent.com/adinvadim/2captcha-cli/main/solve-captcha \
-  -o ~/.local/bin/solve-captcha && chmod +x ~/.local/bin/solve-captcha
+ln -sf "$PWD/solve-captcha" ~/.local/bin/solve-captcha
 
 # Or with Homebrew (coming soon)
 # brew install adinvadim/tap/solve-captcha
@@ -63,6 +69,7 @@ API key lookup order:
 1. `--api-key` / `-k` flag
 2. `TWOCAPTCHA_API_KEY` environment variable  
 3. `~/.config/2captcha/api-key` file
+4. `~/.2captcha-api-key` file
 
 ```bash
 # Option 1: Environment
@@ -94,6 +101,8 @@ solve-captcha turnstile -s 0x4AAA... -u https://example.com
 # Check balance
 solve-captcha balance
 ```
+
+Do not use these commands on sensitive or internal pages unless sending CAPTCHA content and page metadata to 2Captcha is approved for that workflow.
 
 ### Commands
 

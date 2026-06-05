@@ -1,7 +1,7 @@
 ---
 name: 2captcha
 description: Solve CAPTCHAs with 2Captcha from the command line during browser automation.
-version: 2.0.0
+version: 2.0.1
 metadata:
   openclaw:
     requires:
@@ -23,6 +23,10 @@ Solve CAPTCHAs programmatically using the 2Captcha human-powered service.
 
 Source and feedback: https://github.com/adinvadim/2captcha-cli
 
+## Privacy and Authorized Use
+
+This skill sends CAPTCHA images, page URLs, sitekeys, challenge IDs, and task metadata to 2Captcha for processing by the 2Captcha service and its human solvers. Use it only for authorized automation, and do not submit sensitive, regulated, internal, or third-party user data unless you have approval.
+
 ## Installation
 
 ```bash
@@ -32,10 +36,12 @@ npx skills add adinvadim/2captcha-cli
 # Or install with ClawHub/OpenClaw
 openclaw skills install 2captcha
 
-# Install the CLI into user PATH
+# Install the CLI after reviewing the source
+git clone https://github.com/adinvadim/2captcha-cli.git
+cd 2captcha-cli
+python3 solve-captcha --version
 mkdir -p ~/.local/bin
-curl -fsSL https://raw.githubusercontent.com/adinvadim/2captcha-cli/main/solve-captcha \
-  -o ~/.local/bin/solve-captcha && chmod +x ~/.local/bin/solve-captcha
+ln -sf "$PWD/solve-captcha" ~/.local/bin/solve-captcha
 
 # Verify
 solve-captcha --version
@@ -53,6 +59,8 @@ export TWOCAPTCHA_API_KEY="your-key"
 ```
 
 Get your API key at https://2captcha.com/enterpage
+
+The CLI reads credentials only from the `--api-key` flag, `TWOCAPTCHA_API_KEY`, `~/.config/2captcha/api-key`, or `~/.2captcha-api-key`.
 
 ## Quick Reference
 
